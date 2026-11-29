@@ -1,5 +1,5 @@
 # usb-powerdrive
-> USB module with flash drive and power bank capability.
+> USB power bank
 
 I'm working on these miniature boards as a light holiday gifts for friends and family.
 
