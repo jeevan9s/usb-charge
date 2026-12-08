@@ -7722,6 +7722,12 @@
 		(uuid "57ef4f95-5b33-4fb0-bfdf-d580cf953510")
 	)
 	(junction
+		(at 35.56 255.27)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "57fbea14-3830-4fcd-925a-064da5109d4b")
+	)
+	(junction
 		(at 266.7 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8088,6 +8094,12 @@
 		(uuid "b385094b-54a6-45d1-aec0-63703a7a8686")
 	)
 	(junction
+		(at 106.68 255.27)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b4c33554-82e3-476c-a8f4-0a7b79b53934")
+	)
+	(junction
 		(at 266.7 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8296,12 +8308,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e80d63e9-a5f3-4d34-a1ba-403fedb9b741")
-	)
-	(junction
-		(at 106.68 255.27)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e9dfaae2-3d8b-4cbf-8a66-524b18483b96")
 	)
 	(junction
 		(at 36.83 262.89)
@@ -8941,6 +8947,16 @@
 	)
 	(wire
 		(pts
+			(xy 35.56 255.27) (xy 40.64 255.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "263da320-6372-4c27-9424-4747c4e0106d")
+	)
+	(wire
+		(pts
 			(xy 337.82 48.26) (xy 337.82 49.53)
 		)
 		(stroke
@@ -9078,6 +9094,16 @@
 			(type default)
 		)
 		(uuid "33858aed-03f0-4ab4-b19a-af5ab6902eb7")
+	)
+	(wire
+		(pts
+			(xy 35.56 243.84) (xy 35.56 255.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33c7c73f-007d-41e6-8731-a5bee1c37d71")
 	)
 	(wire
 		(pts
@@ -11411,7 +11437,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 255.27) (xy 40.64 255.27)
+			(xy 31.75 255.27) (xy 35.56 255.27)
 		)
 		(stroke
 			(width 0)
@@ -11741,7 +11767,7 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 257.81) (xy 35.56 257.81)
+			(xy 36.83 257.81) (xy 31.75 257.81)
 		)
 		(stroke
 			(width 0)
@@ -15944,7 +15970,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 30.48 257.81 180)
+		(at 26.67 257.81 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15955,7 +15981,7 @@
 		(fields_autoplaced yes)
 		(uuid "60384ef1-9c4b-4e98-b6ea-70448cccd7b1")
 		(property "Reference" "J1"
-			(at 30.48 248.92 0)
+			(at 26.67 248.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15965,7 +15991,7 @@
 			)
 		)
 		(property "Value" "BATT_CONN"
-			(at 30.48 251.46 0)
+			(at 26.67 251.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15975,7 +16001,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-AM_1x02_P2.50mm_Vertical"
-			(at 30.48 257.81 0)
+			(at 26.67 257.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15986,7 +16012,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 257.81 0)
+			(at 26.67 257.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15997,7 +16023,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 30.48 257.81 0)
+			(at 26.67 257.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17176,83 +17202,6 @@
 			(project "usb-powerdrive"
 				(path "/e851f61e-117b-4676-8bce-a296c0ccc33f"
 					(reference "C51")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VBUS")
-		(at 106.68 255.27 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "79bd133c-8cc1-4ad2-84ae-d5b12efde245")
-		(property "Reference" "#PWR06"
-			(at 106.68 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+VBATT"
-			(at 106.426 251.714 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 255.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 255.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 106.68 255.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bbda2400-acea-428f-86ac-d1c7dcd79163")
-		)
-		(instances
-			(project "usb-powerdrive"
-				(path "/e851f61e-117b-4676-8bce-a296c0ccc33f"
-					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -18551,6 +18500,83 @@
 			(project "usb-powerdrive"
 				(path "/e851f61e-117b-4676-8bce-a296c0ccc33f"
 					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 106.68 255.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8c0c24ea-a2db-4a84-bd79-82346eb072eb")
+		(property "Reference" "#PWR035"
+			(at 106.68 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+VBATT"
+			(at 106.426 251.714 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 106.68 255.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9ad9bdeb-48e6-4baf-ba0b-33f988c62ecd")
+		)
+		(instances
+			(project "usb-powerdrive"
+				(path "/e851f61e-117b-4676-8bce-a296c0ccc33f"
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -21542,6 +21568,83 @@
 			(project "usb-powerdrive"
 				(path "/e851f61e-117b-4676-8bce-a296c0ccc33f"
 					(reference "#PWR020")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 35.56 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dcc79585-3fc2-455e-8f3d-e2a0bb66747d")
+		(property "Reference" "#PWR06"
+			(at 35.56 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+VBATT"
+			(at 35.306 240.284 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.56 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 35.56 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "00e8831b-2650-41a5-b371-6ed1a0654478")
+		)
+		(instances
+			(project "usb-powerdrive"
+				(path "/e851f61e-117b-4676-8bce-a296c0ccc33f"
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
