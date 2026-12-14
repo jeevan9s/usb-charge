@@ -59,7 +59,7 @@ It's now December, the PCB is in fabrication, and I am writing firmware.
 ## Architecture
 
 <p align="center">
-  <img src="/media/images/{{system-architecture.png}}" width="850">
+  <img src="/media/images/system-architecture.png" width="850">
 </p>
 
 {{how the main parts or layers fit together}}
