@@ -62,8 +62,6 @@ It's now December, the PCB is in fabrication, and I am writing firmware.
   <img src="/media/sys-arc.png" width="850">
 </p>
 
-{{how the main parts or layers fit together}}
-
 ## Implementation
 
 The board and its schematics were designed in `KiCad 10`. 
