@@ -56,12 +56,6 @@ It's now December, the PCB is in fabrication, and I am writing firmware.
 - Battery status and motion-based indication 
 - Custom acrylic enclosure (being designed)
 
-## Architecture
-
-<p align="center">
-  <img src="/media/sys-arc.png" width="850">
-</p>
-
 ## Implementation
 
 The board and its schematics were designed in `KiCad 10`. 
@@ -69,6 +63,28 @@ The board and its schematics were designed in `KiCad 10`.
 For the firmware, I used the `STM32 HAL` in `VSCode` through `PlatformIo`. 
 
 The 3D enclosure was designed in `Fusion360`. 
+
+## Architecture
+
+<p align="center">
+  <img src="/media/sys-arc.png" width="850">
+</p>
+
+The bank's architecture is relatively simple and consists of several primary components, and a few bidirectional and single-ended paths.  
+
+The battery side is met with an input protection and conditioning circuit (separate from the battery pack's built-in protection board), consisting of a fuse & TVS diode for secondary OV/OC protection, FET-based RPP, and capacitors for bulk decoupling.
+- The positive line is also tapped by a sensing IC that sends data over I2C to the system microcontroller.
+
+An IMU is connected to the same I2C bus for motion-based indication. 
+- The microcontroller is flashed with an SWD interface, and additionally connects to an RGB LED for dynamic indication.
+
+Back to the battery, the conditioned line then feeds the battery charger which has a buck-boost stage; this is the central point of voltage conversion for charging the phone or charging the bank. Its bidirectionality is enforced by the USB-PD controller which connects to the charger for the power supply, and the USB-C connector for configuration/instructions and power. 
+
+The buck-boost stage of the battery charger has a narrowed VDC output which serves as inputs for two separate buck-boost converters, for 3.3V and 5V rails. 
+- The 3.3V rail powers logic peripherals and the microcontroller.
+- The 5V rail acts as an input for the PD controller. 
+
+Technical details along with circuit snippets and calculations are provided in the following section.
 
 ## Hardware
 
