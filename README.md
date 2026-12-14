@@ -29,7 +29,7 @@ Compact USB power bank for mobile charging.
 
 </details>
 
-I built {{project-name}} because {{main reason or problem i wanted to solve}}.
+I built this charger because I needed a mobile power supply. 
 
 <table>
   <tr>
