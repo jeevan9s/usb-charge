@@ -29,7 +29,7 @@ Compact USB power bank for mobile charging.
 
 </details>
 
-I built this charger because I needed a mobile power supply. 
+I built this bank because I needed a mobile power supply. 
 
 <table>
   <tr>
