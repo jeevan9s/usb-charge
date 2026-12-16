@@ -23,9 +23,9 @@ Compact USB power bank for mobile charging.
       - [USB-PD \& Charging Circuits](#usb-pd--charging-circuits)
       - [Local Power Supply Circuits](#local-power-supply-circuits)
     - [Control \& Logic](#control--logic)
-      - [Microcontroller](#microcontroller)
-      - [IMU](#imu)
-  - [Gallery](#gallery)
+      - [Microcontroller \& Other Peripherals](#microcontroller--other-peripherals)
+  - [Firmware](#firmware)
+  - [Enclosure](#enclosure)
 
 </details>
 
@@ -78,7 +78,7 @@ The battery side is met with an input protection and conditioning circuit (separ
 An IMU is connected to the same I2C bus for motion-based indication. 
 - The microcontroller is flashed with an SWD interface, and additionally connects to an RGB LED for dynamic indication.
 
-Back to the battery, the conditioned line then feeds the battery charger which has a buck-boost stage; this is the central point of voltage conversion for charging the phone or charging the bank. Its bidirectionality is enforced by the USB-PD controller which connects to the charger for the power supply, and the USB-C connector for configuration/instructions and power. 
+Back to the battery, the conditioned line then feeds the battery charger which has a buck-boost stage; this is the central point of voltage conversion for charging the phone or charging the bank. Its bidirectionality is enforced by the USB-Power Delivery (PD) controller which connects to the charger for the power supply, and the USB-C connector for configuration/instructions and power. 
 
 The buck-boost stage of the battery charger has a narrowed VDC output which serves as inputs for two separate buck-boost converters, for 3.3V and 5V rails. 
 - The 3.3V rail powers logic peripherals and the microcontroller.
@@ -99,31 +99,97 @@ Technical details along with circuit snippets and calculations are provided in t
   </tr>
 </table>
 
+This section will explore the composition of the project's electronics in terms of distinct subsystems. 
+
 ### Power 
+
+As shown by the architecture diagram and the following sections, the power subsytem is composed of battery protection/conditioning and sensing, battery charging with an integrated buck-boost charger, and bidirectional phone charging with a USB-PD controller hooked up to the charger IC. 
 
 #### Runtime Calculations
 
 #### Battery Circuits
 
+At a high-level, the **input** battery circuit is a connector interface with secondary OC/OV protection, FET-based RPP, and a electrolytic + ceramic decoupling circuit (bulk). 
+ 
+- The connector selected was a two-pin `JST-XH` for easy intergration with the LiPo battery's plug. 
+
+Connected with localized pours, the first circuit element hit by the positive `VBATT` rail is a one-time fuse rated for the battery's maximum discharge current with a safety margin (1.25x) applied (6A rating)
+- The fuse I selected is a Bourns 6A 24V `SF-1206SP600M-2`
+- For most of my builds I use PTC resettable fuses, but I went with a one-time here for its smaller footprint with a larger voltage rating. 
+
+Then, `VBATT` hits a unidirectional TVS diode in reverse-bias between the battery lines for ESD and transient voltage protection.
+- I selected a `SMF6V0A` rated which has a reverse standoff voltage of `6V` (VBATT peaks at around 4.2V). It breaks down @ `6.67 V` and clamps @ `10.3V`, and is compact with the SMF package. 
+
+After the secondary OC/OV protection stages, the battery lines are connected to an `AO3401A` PMOS for RPP. 
+- The gate of the PMOS connects to `GND` or the battery's negative terminal, the drain connects to `VBATT`, and the source is tied to the next phase of the battery input circuit. 
+- Using PMOS transistor logic, the drain and source will connect when `Vsub>gate</sub> < V<sub>source</sub>`. 
+  - In the case of correct polarity, `VBATT = BATT_POS` since the PMOS gate will see 0V (BATT_NEG), properly delivering power to the board. 
+  - Incorrect polarity blocks power delivery since the PMOS gate will see `BATT_POS`, setting `Vsub>gate</sub> = V<sub>source</sub>`. 
+
+Finally, `VBATT` hits a bulk-decoupling stage consisting of a 100uF electrolytic capacitor and two 10uF ceramic capacitors. 
+- It is also tapped by a `MAX17048` power monitor that transmits its readings over I2C to the microcontroller. 
+
+See the figure below for a circuit snippet. 
+
+<img src="/media/batt-in.png" width="75%">
+
+
 #### USB-PD & Charging Circuits
+
+These circuits form the primary system for both phone and bank charging, consisting of a `BQ25798` charger buck-boost IC and a `TPS25751D` USB-PD controller which connects to the USB-C receptable. 
+
+Before getting into the circuits, I'm going to break down the power/operational flow at a high level. 
+
+- Between the USB-C receptable and the `TPS25751D`, CCx pins are shared which serve as a platform for establishing power negotiation contracts. 
+- A shared path between the `TPS25751D` and `BQ25798` is switched according the PD negotiation, while the `BQ25798` either converts incoming `VBUS` (USB power line) to run its output `VSYS` and charge `VBATT`, putting the device in **sink** mode (charging bank) or boosts `VBATT` back out to `VBUS` to power the phone/mobile device in **source** mode. 
+- The `TPS25751D` acts as an I2C controller to configure and monitor the `BQ25798` based on the negotiated USB-C source/sink state. It also includes a second interface to expose status and control to the MCU. 
+- The `BQ25798` uses its buck-boost stage to regulate charging current/voltage into `VBATT` and supply `VSYS` across varying voltages. `VSYS` feeds downstream converters for logic supply. 
+
+
+I'll begin with a description of the wiring for the `BQ25798`. 
+
+At the battery input, `VBATT` is decoupled with two 10uF caps in paralell. 
+- The redudancy in capacitors is to combat derating and minimize ESL. 
+- `VBATT` is tapped through a 100 resistor to the `BAT` sensing pin. 
+
+The other input `VBUS` represents the switched path coming from from the `TPS2571D` and is decoupled redundantly with 100nF and 10uF capacitors. 
+
+The synchronous buck-boost stage is driven by a 1uH inductor with two 47nF boostrap capacitors.
+- Sized for higher-frequncy operation (1.5 MHz) to limit inductor ripple current. 
+- Its output `VSYS` is decoupled with a local HF (100nF) capacitor, and several 10uF capacitors in paralell. 
+
+Sensing and bias inputs such as `VAC` and `REGN` are connected to their respective endpoints.
+- `VAC` pins monitor the input voltage and are tied to `VBUS` in the schematic. 
+- `REGN` is the bias rail for the internal LDO for analog gate drive circuitry, and is decoupled with a 4.7uF capacitor as per the datasheet. 
+  - It also serves as a reference for the thermistor sense pin `TS`, which I'm feeding with a simulated room temperatuer reading using a symmetric resistive voltage divider.
+  - The input current limit is set to REGN to set the max. input current.
+  
+The `PROG` strapping pin is connected to GND via a 3k resistor to set the switching frequency to 1.5MHz.
+
+Switching and transient buffer through the `PMID` pin, hooked up to several capacitors to absorb HF switching currents and voltage spikes. 
+
+An open-drain `STAT` pin is used to monitor charging status, connected to the MCU and pullup rail. 
+
+The USB `DM/DP` pins are also connected for legacy and non-standard adapter detection. 
+
+Finally, a I2C bus with the `TPS2571D` acting as a controller, is connected to the I2C and interupt pins. 
+
+
 
 #### Local Power Supply Circuits
 
 ### Control & Logic
 
-#### Microcontroller
+#### Microcontroller & Other Peripherals
 
-#### IMU
 
-## Gallery
+## Firmware
 
-<p align="center">
-  <img src="/media/images/{{gallery_1.jpg}}" width="850">
-</p>
+- in development. 
 
-<p align="center">
-  <img src="/media/images/{{gallery_2.jpg}}" width="850">
-</p>
+## Enclosure 
+
+- in development.
 
 ---
 *Jeevan Sanchez, 2026*
