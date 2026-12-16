@@ -52,7 +52,7 @@ It's now December, the PCB is in fabrication, and I am writing firmware.
 
 ## Features
 
-- Compact footprint (60 mm × 72 mm x 15mm)
+- Compact footprint (60 mm × 72 mm × 15 mm)
 - Battery status and motion-based indication 
 - Custom acrylic enclosure (being designed)
 
@@ -109,8 +109,8 @@ As shown by the architecture diagram and the following sections, the power subsy
 
 Here are some preliminary calculations for charging times; for both phone and bank charging. 
 
-**Values
-**
+**Values**
+
 | Parameter | Value |
 |---|---:|
 | Battery capacity | 5000 mAh |
@@ -121,7 +121,7 @@ Here are some preliminary calculations for charging times; for both phone and ba
 | USB output efficiency | 90% |
 | Charging efficiency | 90% |
 
-Phone Charging Time
+**Phone Charging Time**
 
 $$
 E_{\text{phone}} = \frac{5000 \times 3.85}{1000} = 19.25 \text{ Wh}
@@ -147,14 +147,14 @@ $$
 \text{Phone charge percentage} = \frac{16.65}{19.25}\times100 = 86.5\%
 $$
 
-**Bank Recharge Time
-**
+**Bank Recharge Time**
+
 $$
 t_{\text{recharge}} = \frac{E_{\text{battery}}}{P_{\text{USB input}}\times\eta_{\text{charge}}}
 $$
 
-**Maximum USB Output Power
-**
+**Maximum USB Output Power**
+
 For a 5 A maximum battery discharge current:
 
 $$
@@ -196,8 +196,7 @@ After the secondary OC/OV protection stages, the battery lines are connected to 
 - The gate of the PMOS connects to `GND` or the battery's negative terminal, the drain connects to `VBATT`, and the source is tied to the next phase of the battery input circuit. 
 - Using PMOS transistor logic, the drain and source will connect when $V_{\text{gate}} < V_{\text{source}}$. 
   - In the case of correct polarity, `VBATT = BATT_POS` since the PMOS gate will see 0V (BATT_NEG), properly delivering power to the board. 
-  - Incorrect polarity blocks power delivery since the PMOS gate will see `BATT_POS`, setting $V_{\text{gate}} = V_{\text{source}}$
-. 
+  - Incorrect polarity blocks power delivery since the PMOS gate will see `BATT_POS`, setting $V_{\text{gate}} = V_{\text{source}}$.
 
 Finally, `VBATT` hits a bulk-decoupling stage consisting of a 100uF electrolytic capacitor and two 10uF ceramic capacitors. 
 - It is also tapped by a `MAX17048` power monitor that transmits its readings over I2C to the microcontroller. 
@@ -273,7 +272,7 @@ The figure below is a snippet for this circuit.
 As I mentioned in the previous section, the system output of the `BQ25798` feeds two buck-boost converters. I selected the `TPS6303x` buck-boost converters. 
 
 - For the 3.3V supply, I went with the fixed voltage variant, and implemented a simple circuit around it, composed of a 1.5uH inductor, and input/output capacitors. 
-- The 5V supply circuit uses the settable voltage variant. The circuit is equivalent, except for a resistive voltage divider setting $V_{\text{fb}} for the 5V output. 
+- The 5V supply circuit uses the settable voltage variant. The circuit is equivalent, except for a resistive voltage divider setting $V_{\text{fb}}$ for the 5V output.
 
 #### Microcontroller & Peripherals
 
