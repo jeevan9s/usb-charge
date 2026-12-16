@@ -18,12 +18,12 @@ Compact USB power bank for mobile charging.
   - [Architecture](#architecture)
   - [Hardware](#hardware)
     - [Power](#power)
-      - [Runtime Calculations](#runtime-calculations)
+      - [Theoretical Charging Times](#theoretical-charging-times)
+      - [Summary](#summary)
       - [Battery Circuits](#battery-circuits)
       - [USB-PD \& Charging Circuits](#usb-pd--charging-circuits)
       - [Local Power Supply Circuits](#local-power-supply-circuits)
-    - [Control \& Logic](#control--logic)
-      - [Microcontroller \& Other Peripherals](#microcontroller--other-peripherals)
+      - [Microcontroller \& Peripherals](#microcontroller--peripherals)
   - [Firmware](#firmware)
   - [Enclosure](#enclosure)
 
@@ -105,7 +105,79 @@ This section will explore the composition of the project's electronics in terms 
 
 As shown by the architecture diagram and the following sections, the power subsytem is composed of battery protection/conditioning and sensing, battery charging with an integrated buck-boost charger, and bidirectional phone charging with a USB-PD controller hooked up to the charger IC. 
 
-#### Runtime Calculations
+#### Theoretical Charging Times
+
+Here are some preliminary calculations for charging times; for both phone and bank charging. 
+
+**Values
+**
+| Parameter | Value |
+|---|---:|
+| Battery capacity | 5000 mAh |
+| Nominal battery voltage | 3.7 V |
+| Battery energy (5 * 3.7) | 18.5 Wh |
+| Phone battery capacity | 5000 mAh |
+| Phone nominal voltage | 3.85 V |
+| USB output efficiency | 90% |
+| Charging efficiency | 90% |
+
+Phone Charging Time
+
+$$
+E_{\text{phone}} = \frac{5000 \times 3.85}{1000} = 19.25 \text{ Wh}
+$$
+
+$$
+t_{\text{phone}} = \frac{E_{\text{phone}}}{P_{\text{USB}}\times\eta_{\text{discharge}}}
+$$
+
+At 20 W USB output:
+
+$$
+t_{\text{phone}} = \frac{19.25}{20 \times 0.90} = 1.07 \text{ hours}
+$$
+
+Usable power-bank energy:
+
+$$
+E_{\text{usable}} = 18.5 \times 0.90 = 16.65 \text{ Wh}
+$$
+
+$$
+\text{Phone charge percentage} = \frac{16.65}{19.25}\times100 = 86.5\%
+$$
+
+**Bank Recharge Time
+**
+$$
+t_{\text{recharge}} = \frac{E_{\text{battery}}}{P_{\text{USB input}}\times\eta_{\text{charge}}}
+$$
+
+**Maximum USB Output Power
+**
+For a 5 A maximum battery discharge current:
+
+$$
+P_{\text{USB,max}} = V_{\text{battery}}\times I_{\text{battery,max}}\times\eta_{\text{discharge}}
+$$
+
+At 3.0 V:
+
+$$
+P_{\text{USB,max}} = 3.0\times5\times0.90 = 13.5 \text{ W}
+$$
+
+#### Summary
+
+| Calculation | Power | Estimated result |
+|---|---:|---:|
+| Phone charging time (theoretical) | 20 W | 1.07 hours |
+| Phone charge capacity | — | 86.5% |
+| Bank recharge time | 15 W | 1.37 hours |
+| Bank recharge time | 20 W | 1.03 hours |
+| Bank recharge time | 27 W | 0.76 hours |
+| Maximum USB output at 3.0 V battery | 5 A | 13.5 W |
+| Maximum USB output at 3.7 V battery | 5 A | 16.65 W |
 
 #### Battery Circuits
 
@@ -132,8 +204,7 @@ Finally, `VBATT` hits a bulk-decoupling stage consisting of a 100uF electrolytic
 
 See the figure below for a circuit snippet. 
 
-<img src="/media/batt-in.png" width="75%">
-
+<img src="/media/batt-in.png" width="100%">
 
 #### USB-PD & Charging Circuits
 
@@ -175,14 +246,42 @@ The USB `DM/DP` pins are also connected for legacy and non-standard adapter dete
 
 Finally, a I2C bus with the `TPS2571D` acting as a controller, is connected to the I2C and interupt pins. 
 
+The central path between the USB-C receptable and the `TPS25751D` is at the `VBUS` pin, which stabilizes the `USB-VBUS` rail with several 10nF capacitors for high-frequency decoupling and a single 4.7uF capacitor for local bulk storage.
 
+- The `CCx` connections are also established for PD negotiation. 
+
+The `TPS25751D` has internal LDOs (1.5V, 3.3V) that are connected to 10u capacitors for decoupling. 
+
+Its main output is `PPHV`, the switched path connecting to the `BQ25798`. It is stabilized by a series of capacitors (2x22uF, 100nF). 
+
+- The `PP5V` pin (5V supply) is connected to a buck-boosted rail derived from `VSYS`. 
+
+The `ADCIN1/2` pins are analog configuration inputs. 
+- `ADCIN1` is the I2C target address index. -> Tied to `LDO_3V3` selects top code (7)
+- `ADCIN2` is the dead-battery boot config. -> Tied to `LDO_3V3` selects top code (7)
+
+Two I2C interfaces are supported with this chip.
+- One acts as a controller, connecting to the `TPS2571D` for PD detail transfer. 
+- Another acts as a target, connecting to the microcontroller.
+
+The figure below is a snippet for this circuit.
+
+<img src="/media/chrg.png" width="100%">
 
 #### Local Power Supply Circuits
 
-### Control & Logic
+As I mentioned in the previous section, the system output of the `BQ25798` feeds two buck-boost converters. I selected the `TPS6303x` buck-boost converters. 
 
-#### Microcontroller & Other Peripherals
+- For the 3.3V supply, I went with the fixed voltage variant, and implemented a simple circuit around it, composed of a 1.5uH inductor, and input/output capacitors. 
+- The 5V supply circuit uses the settable voltage variant. The circuit is equivalent, except for a resistive voltage divider setting $V_{\text{fb}} for the 5V output. 
 
+#### Microcontroller & Peripherals
+
+For microcontroller selection, capability and cost were two important factors in making my decision. There isn't a lot of processing/computation being performed by this board, so I narrowed my selection down to the `STM32C031` series. 
+
+I ended up going with the `F4P` variant for 20-pins (maybe could have downsized), 16 KB flash, and TSSOP package. 
+
+Other peripherals include a `WS2182B` adressable RGB for dynamic LED indication, and a 6-axis IMU `LSM6DS3` for motion-based indication. 
 
 ## Firmware
 
