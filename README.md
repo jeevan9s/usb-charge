@@ -122,9 +122,10 @@ Then, `VBATT` hits a unidirectional TVS diode in reverse-bias between the batter
 
 After the secondary OC/OV protection stages, the battery lines are connected to an `AO3401A` PMOS for RPP. 
 - The gate of the PMOS connects to `GND` or the battery's negative terminal, the drain connects to `VBATT`, and the source is tied to the next phase of the battery input circuit. 
-- Using PMOS transistor logic, the drain and source will connect when `Vsub>gate</sub> < V<sub>source</sub>`. 
+- Using PMOS transistor logic, the drain and source will connect when $V_{\text{gate}} < V_{\text{source}}$. 
   - In the case of correct polarity, `VBATT = BATT_POS` since the PMOS gate will see 0V (BATT_NEG), properly delivering power to the board. 
-  - Incorrect polarity blocks power delivery since the PMOS gate will see `BATT_POS`, setting `Vsub>gate</sub> = V<sub>source</sub>`. 
+  - Incorrect polarity blocks power delivery since the PMOS gate will see `BATT_POS`, setting $V_{\text{gate}} = V_{\text{source}}$
+. 
 
 Finally, `VBATT` hits a bulk-decoupling stage consisting of a 100uF electrolytic capacitor and two 10uF ceramic capacitors. 
 - It is also tapped by a `MAX17048` power monitor that transmits its readings over I2C to the microcontroller. 
