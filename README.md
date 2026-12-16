@@ -14,8 +14,8 @@ Compact USB power bank for mobile charging.
     - [Status](#status)
   - [Overview](#overview)
   - [Features](#features)
-  - [Architecture](#architecture)
   - [Implementation](#implementation)
+  - [Architecture](#architecture)
   - [Hardware](#hardware)
     - [Power](#power)
       - [Runtime Calculations](#runtime-calculations)
@@ -31,13 +31,13 @@ Compact USB power bank for mobile charging.
 
 I built this bank because I needed a mobile power supply. 
 
-<table>
+<table width="100%">
   <tr>
     <td width="50%">
-      <img src="/media/board-f.png">
+      <img src="/media/board-f.png" width="100%">
     </td>
     <td width="50%">
-      <img src="/media/board-b.png">
+      <img src="/media/board-b.png" width="100%">
     </td>
   </tr>
 </table>
@@ -60,9 +60,9 @@ It's now December, the PCB is in fabrication, and I am writing firmware.
 
 The board and its schematics were designed in `KiCad 10`. 
 
-For the firmware, I used the `STM32 HAL` in `VSCode` through `PlatformIo`. 
+For firmware, I'm using the `STM32 HAL` in `VSCode` through `PlatformIo`. 
 
-The 3D enclosure was designed in `Fusion360`. 
+The 3D enclosure is being designed in `Fusion360`. 
 
 ## Architecture
 
