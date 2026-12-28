@@ -72,13 +72,9 @@ Power distribution centers on a single-cell LiPo battery, a bidirectional buck-b
 
 ## Firmware
 
-Firmware is being developed with the STM32 HAL in VS Code through PlatformIO. The currently documented functions are battery-status and motion-based indication.
+Firmware is being developed with the STM32 HAL in VS Code through PlatformIO. 
 
 **Full firmware spec:** [Firmware details and documented gaps](docs/firmware.md)
-
-## Networking and GUI
-
-The current project documentation does not specify network services, endpoints, or a GUI. No network or GUI behavior is described as implemented.
 
 ## Mechanical
 
@@ -90,16 +86,6 @@ The enclosure is planned as a custom acrylic design around the compact power-ban
 | Overall device dimensions | 60 mm × 72 mm × 15 mm |
 
 **Full mechanical spec:** [Mechanical design details](docs/mechanical.md)
-
-## Known Issues
-
-No verified hardware errata are documented; the following project work remains in progress.
-
-| Area | Current status |
-|---|---|
-| PCB | In fabrication |
-| Firmware | In development |
-| Enclosure | In design |
 
 ## Gallery
 
