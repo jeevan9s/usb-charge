@@ -10,12 +10,14 @@ A compact USB power bank for mobile charging.
 - [usb-charge](#usb-charge)
   - [Overview](#overview)
   - [Hardware](#hardware)
+  - [System Architecture](#system-architecture)
   - [Power](#power)
   - [Firmware](#firmware)
   - [Networking and GUI](#networking-and-gui)
   - [Mechanical](#mechanical)
   - [Known Issues](#known-issues)
   - [Gallery](#gallery)
+  - [Folder Structure](#folder-structure)
 
 </details>
 
@@ -44,6 +46,14 @@ The design combines battery charging and USB Power Delivery with a microcontroll
 | RGB indicator | `WS2182B`, addressable |
 
 **Full hardware spec:** [Hardware circuits and power calculations](docs/hardware.md)
+
+## System Architecture
+
+The protected battery input feeds the `BQ25798` charger and the battery monitor. The `TPS25751D` handles USB-C Power Delivery negotiation, allowing the charger to supply `VSYS` and charge the battery in sink mode or boost battery power to `VBUS` in source mode.
+
+The `STM32C031` reads the `MAX17048` battery monitor and `LSM6DS3` IMU over I2C, and drives the RGB status LED. `TPS6303x` converters provide 3.3 V for logic and 5 V for the PD controller.
+
+![System architecture](media/sys-arc.png)
 
 ## Power
 
@@ -97,52 +107,18 @@ No verified hardware errata are documented; the following project work remains i
 
 *PCB layout.*
 
-![System architecture](media/sys-arc.png)
-
-*System architecture diagram.*
-
 ![Schematic](media/sch.png)
 
-*Project schematic.*
+*Project schematic screenshot.*
+
+## Folder Structure
+
+| Directory | Contents |
+|---|---|
+| [`docs/`](docs/) | Hardware, firmware, and mechanical references |
+| [`kicad/`](kicad/) | PCB and schematic design, libraries, and 3D models |
+| [`media/`](media/) | Project images, schematics, and circuit diagrams |
 
 ---
 
 *Jeevan Sanchez, 2026*
-
-## Repository Structure
-
-```text
-.
-├── README.md
-├── .gitignore
-├── docs/
-│   ├── firmware.md
-│   ├── hardware.md
-│   └── mechanical.md
-├── kicad/
-│   ├── footprints/
-│   │   └── MAXC/
-│   │       └── SON50P200X200X80-9N.kicad_mod
-│   ├── models/
-│   │   ├── MAX17048G_T10.step
-│   │   └── TPS25751DREFR--3DModel-STEP-56544.STEP
-│   ├── symbols/
-│   │   └── MAX17048G_T10.kicad_sym
-│   ├── fp-lib-table
-│   ├── sym-lib-table
-│   ├── usb-powerdrive.kicad_pcb
-│   ├── usb-powerdrive.kicad_pcb.zip
-│   ├── usb-powerdrive.kicad_pro
-│   └── usb-powerdrive.kicad_sch
-├── media/
-│   ├── batt-in.png
-│   ├── board-b.png
-│   ├── board-f.png
-│   ├── board-spec.jpeg
-│   ├── chrg.png
-│   ├── pcb.png
-│   ├── placeholder.svg
-│   ├── sch.png
-│   └── sys-arc.png
-└── sys-arc.png
-```
