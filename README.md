@@ -13,9 +13,7 @@ A compact USB power bank for mobile charging.
   - [System Architecture](#system-architecture)
   - [Power](#power)
   - [Firmware](#firmware)
-  - [Networking and GUI](#networking-and-gui)
   - [Mechanical](#mechanical)
-  - [Known Issues](#known-issues)
   - [Gallery](#gallery)
   - [Folder Structure](#folder-structure)
 
@@ -29,7 +27,7 @@ I started this project because I needed a mobile power supply and wanted to buil
 
 | Board specification | Placeholder image |
 |---|---|
-| ![Board specification](media/board-spec.jpeg) | ![Placeholder image](media/placeholder.svg) |
+| ![Board specification](media/board-spec.jpeg) | ![Case](media/case.png) |
 
 ## Hardware
 
@@ -78,14 +76,14 @@ Firmware is being developed with the STM32 HAL in VS Code through PlatformIO.
 
 ## Mechanical
 
-The enclosure is planned as a custom acrylic design around the compact power-bank PCB. It is being designed in Fusion 360.
+The enclosure is planned as a custom acrylic design around the compact power-bank PCB. 
 
 | Assembly | Documented status |
 |---|---|
 | Acrylic enclosure | In design |
 | Overall device dimensions | 60 mm × 72 mm × 15 mm |
 
-**Full mechanical spec:** [Mechanical design details](docs/mechanical.md)
+![Case](media/case.png)
 
 ## Gallery
 
