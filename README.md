@@ -2,7 +2,7 @@
 
 A compact USB power bank for mobile charging.
 
-**Status:** PCB is in fabrication; firmware and the acrylic enclosure are in development.
+**Status:** PCB and case are in fabrication; firmware is in development.
 
 <details>
 <summary>Contents</summary>
