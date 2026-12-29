@@ -25,7 +25,7 @@ A compact USB power bank for mobile charging.
 
 I started this project because I needed a mobile power supply and wanted to build a power bank of my own. It grew into a compact device intended for quick charges away from a wall outlet and as a gift for friends and family.
 
-| Board specification | Placeholder image |
+| Board specification | Case |
 |---|---|
 | ![Board specification](media/board-spec.jpeg) | ![Case](media/case.png) |
 
@@ -80,7 +80,7 @@ The enclosure is planned as a custom acrylic design around the compact power-ban
 
 | Assembly | Documented status |
 |---|---|
-| Acrylic enclosure | In design |
+| Acrylic enclosure | In fabrication |
 | Overall device dimensions | 60 mm × 72 mm × 15 mm |
 
 ![Case](media/case.png)
